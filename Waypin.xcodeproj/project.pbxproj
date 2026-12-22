@@ -1,0 +1,487 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		71B3BB233F3968758CBAAB1D /* WaypinKit in Frameworks */ = {isa = PBXBuildFile; productRef = 15308194C668FD2AC275FB90 /* WaypinKit */; };
+		A6C2DFF8EF923CC8782C23A7 /* WaypinKit in Frameworks */ = {isa = PBXBuildFile; productRef = 0DAB9CC2D27298F678DFDAE5 /* WaypinKit */; };
+		E4A3D9B4F5C67D8EB1C0AF34 /* WaypinDiagnostics in Frameworks */ = {isa = PBXBuildFile; productRef = C2E1B7F2D3A45B6C9FAE8D12 /* WaypinDiagnostics */; };
+		F3B8537CCCC7EB7BAE4BC5E4 /* WaypinClip.app in Embed App Clips */ = {isa = PBXBuildFile; fileRef = 6BA5D9753ED11B30C617F3DE /* WaypinClip.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		F5B4EAC5A6D78E9FC2D1B045 /* WaypinDiagnostics in Frameworks */ = {isa = PBXBuildFile; productRef = D3F2C8A3E4B56C7DA0BF9E23 /* WaypinDiagnostics */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		431387EB7262E1CFC79B125E /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 46F86FAA6BBF9AC94A7E4595 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = BD7330F479178490EAD14AF6;
+			remoteInfo = WaypinClip;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		CF85AC55444E92E2A151D05E /* Embed App Clips */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "$(CONTENTS_FOLDER_PATH)/AppClips";
+			dstSubfolderSpec = 16;
+			files = (
+				F3B8537CCCC7EB7BAE4BC5E4 /* WaypinClip.app in Embed App Clips */,
+			);
+			name = "Embed App Clips";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		6BA5D9753ED11B30C617F3DE /* WaypinClip.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = WaypinClip.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		93EB1934FB4CCB7D5DA8CEA9 /* Waypin.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Waypin.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		20412E376923514B83E88E22 /* Clip */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Clip;
+			sourceTree = "<group>";
+		};
+		30BAE363BF904CFF4BA52B3A /* App */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = App;
+			sourceTree = "<group>";
+		};
+		A01B5CB932856B6168E43F89 /* Shared */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Shared;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		5EF8A0DFA03E08FA17E0C612 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A6C2DFF8EF923CC8782C23A7 /* WaypinKit in Frameworks */,
+				E4A3D9B4F5C67D8EB1C0AF34 /* WaypinDiagnostics in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		6CCFB9C8842677189CB2BF92 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				71B3BB233F3968758CBAAB1D /* WaypinKit in Frameworks */,
+				F5B4EAC5A6D78E9FC2D1B045 /* WaypinDiagnostics in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		86024CAD1E83101D97359D73 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				93EB1934FB4CCB7D5DA8CEA9 /* Waypin.app */,
+				6BA5D9753ED11B30C617F3DE /* WaypinClip.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		FAD58DE7366495DB4650CFEF = {
+			isa = PBXGroup;
+			children = (
+				30BAE363BF904CFF4BA52B3A /* App */,
+				20412E376923514B83E88E22 /* Clip */,
+				A01B5CB932856B6168E43F89 /* Shared */,
+				86024CAD1E83101D97359D73 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		6E4779557EA7C76341DEBBE7 /* Waypin */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 2B5ECB158F852BDCA2177A3D /* Build configuration list for PBXNativeTarget "Waypin" */;
+			buildPhases = (
+				CABB7DC494DAA479EF8CDEDE /* Sources */,
+				5EF8A0DFA03E08FA17E0C612 /* Frameworks */,
+				7D7BCC210ECB128DC4EF9E1E /* Resources */,
+				CF85AC55444E92E2A151D05E /* Embed App Clips */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				A752CD51616FEF8E8554B5CD /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				30BAE363BF904CFF4BA52B3A /* App */,
+				A01B5CB932856B6168E43F89 /* Shared */,
+			);
+			name = Waypin;
+			packageProductDependencies = (
+				0DAB9CC2D27298F678DFDAE5 /* WaypinKit */,
+				C2E1B7F2D3A45B6C9FAE8D12 /* WaypinDiagnostics */,
+			);
+			productName = Waypin;
+			productReference = 93EB1934FB4CCB7D5DA8CEA9 /* Waypin.app */;
+			productType = "com.apple.product-type.application";
+		};
+		BD7330F479178490EAD14AF6 /* WaypinClip */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 16F3F1B0F675A7B4BED22D8F /* Build configuration list for PBXNativeTarget "WaypinClip" */;
+			buildPhases = (
+				A9BCB6F6892A4368A8605C33 /* Sources */,
+				6CCFB9C8842677189CB2BF92 /* Frameworks */,
+				0BF5953707D2F14E5CEBE6F4 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				20412E376923514B83E88E22 /* Clip */,
+				A01B5CB932856B6168E43F89 /* Shared */,
+			);
+			name = WaypinClip;
+			packageProductDependencies = (
+				15308194C668FD2AC275FB90 /* WaypinKit */,
+				D3F2C8A3E4B56C7DA0BF9E23 /* WaypinDiagnostics */,
+			);
+			productName = WaypinClip;
+			productReference = 6BA5D9753ED11B30C617F3DE /* WaypinClip.app */;
+			productType = "com.apple.product-type.application.on-demand-install-capable";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		46F86FAA6BBF9AC94A7E4595 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2600;
+				LastUpgradeCheck = 2600;
+			};
+			buildConfigurationList = D766599C7DEFAE129FEB27F2 /* Build configuration list for PBXProject "Waypin" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = FAD58DE7366495DB4650CFEF;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				A46A1BCE0B67C45BEC8F435B /* XCLocalSwiftPackageReference "WaypinKit" */,
+				B1D0A6E1C2F34A5B8E9D7C01 /* XCLocalSwiftPackageReference "WaypinDiagnostics" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 86024CAD1E83101D97359D73 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				6E4779557EA7C76341DEBBE7 /* Waypin */,
+				BD7330F479178490EAD14AF6 /* WaypinClip */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		0BF5953707D2F14E5CEBE6F4 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7D7BCC210ECB128DC4EF9E1E /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		A9BCB6F6892A4368A8605C33 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CABB7DC494DAA479EF8CDEDE /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		A752CD51616FEF8E8554B5CD /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = BD7330F479178490EAD14AF6 /* WaypinClip */;
+			targetProxy = 431387EB7262E1CFC79B125E /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		1BFEF058FC915816555210CC /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		2CC883470D8B525F56E0BB6E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = NO;
+				CODE_SIGN_ENTITLEMENTS = Config/App.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 17;
+				DEVELOPMENT_TEAM = L6JM876B3G;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Amala WayPin";
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_NSCameraUsageDescription = "The camera is used only to scan the QR code on a wall poster, so the app knows where you are.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "The microphone is used only when you tap the mic, to hear the place you want to go to. The sound is not stored.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = io.yaksha.amalawaypin;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		47A1ECE119F7040BF39ABB27 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Config/Clip.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 17;
+				DEVELOPMENT_TEAM = L6JM876B3G;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Config/Clip-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Amala WayPin";
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_NSCameraUsageDescription = "The camera is used only to scan the QR code on a wall poster, so the app knows where you are.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "The microphone is used only when you tap the mic, to hear the place you want to go to. The sound is not stored.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = io.yaksha.amalawaypin.clip;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		58FE73EE9B2E9BA6BBB2253D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Config/Clip.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 17;
+				DEVELOPMENT_TEAM = L6JM876B3G;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Config/Clip-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Amala WayPin";
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_NSCameraUsageDescription = "The camera is used only to scan the QR code on a wall poster, so the app knows where you are.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "The microphone is used only when you tap the mic, to hear the place you want to go to. The sound is not stored.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = io.yaksha.amalawaypin.clip;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		8DE6F31BE41618974C1F7C17 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = NO;
+				CODE_SIGN_ENTITLEMENTS = Config/App.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 17;
+				DEVELOPMENT_TEAM = L6JM876B3G;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Config/App-Debug-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Amala WayPin";
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_NSCameraUsageDescription = "The camera is used only to scan the QR code on a wall poster, so the app knows where you are.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "The microphone is used only when you tap the mic, to hear the place you want to go to. The sound is not stored.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = io.yaksha.amalawaypin;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		A6120C4C5D30B57B4566307F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		16F3F1B0F675A7B4BED22D8F /* Build configuration list for PBXNativeTarget "WaypinClip" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				58FE73EE9B2E9BA6BBB2253D /* Debug */,
+				47A1ECE119F7040BF39ABB27 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		2B5ECB158F852BDCA2177A3D /* Build configuration list for PBXNativeTarget "Waypin" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8DE6F31BE41618974C1F7C17 /* Debug */,
+				2CC883470D8B525F56E0BB6E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		D766599C7DEFAE129FEB27F2 /* Build configuration list for PBXProject "Waypin" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1BFEF058FC915816555210CC /* Debug */,
+				A6120C4C5D30B57B4566307F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		A46A1BCE0B67C45BEC8F435B /* XCLocalSwiftPackageReference "WaypinKit" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = WaypinKit;
+		};
+		B1D0A6E1C2F34A5B8E9D7C01 /* XCLocalSwiftPackageReference "WaypinDiagnostics" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = WaypinDiagnostics;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		0DAB9CC2D27298F678DFDAE5 /* WaypinKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A46A1BCE0B67C45BEC8F435B /* XCLocalSwiftPackageReference "WaypinKit" */;
+			productName = WaypinKit;
+		};
+		15308194C668FD2AC275FB90 /* WaypinKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A46A1BCE0B67C45BEC8F435B /* XCLocalSwiftPackageReference "WaypinKit" */;
+			productName = WaypinKit;
+		};
+		C2E1B7F2D3A45B6C9FAE8D12 /* WaypinDiagnostics */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = B1D0A6E1C2F34A5B8E9D7C01 /* XCLocalSwiftPackageReference "WaypinDiagnostics" */;
+			productName = WaypinDiagnostics;
+		};
+		D3F2C8A3E4B56C7DA0BF9E23 /* WaypinDiagnostics */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = B1D0A6E1C2F34A5B8E9D7C01 /* XCLocalSwiftPackageReference "WaypinDiagnostics" */;
+			productName = WaypinDiagnostics;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 46F86FAA6BBF9AC94A7E4595 /* Project object */;
+}

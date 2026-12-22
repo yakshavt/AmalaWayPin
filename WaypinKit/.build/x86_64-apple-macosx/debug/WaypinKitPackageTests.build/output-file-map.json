@@ -1,0 +1,12 @@
+{
+  "": {
+    "swift-dependencies": "/Users/admin/Desktop/Rust-e57-extractor/.claude/worktrees/ios-qr-scan/ios/WaypinKit/.build/x86_64-apple-macosx/debug/WaypinKitPackageTests.build/primary.swiftdeps"
+  },
+  "/Users/admin/Desktop/Rust-e57-extractor/.claude/worktrees/ios-qr-scan/ios/WaypinKit/.build/x86_64-apple-macosx/debug/WaypinKitPackageTests.derived/runner.swift": {
+    "dependencies": "/Users/admin/Desktop/Rust-e57-extractor/.claude/worktrees/ios-qr-scan/ios/WaypinKit/.build/x86_64-apple-macosx/debug/WaypinKitPackageTests.build/runner.d",
+    "object": "/Users/admin/Desktop/Rust-e57-extractor/.claude/worktrees/ios-qr-scan/ios/WaypinKit/.build/x86_64-apple-macosx/debug/WaypinKitPackageTests.build/runner.swift.o",
+    "swiftmodule": "/Users/admin/Desktop/Rust-e57-extractor/.claude/worktrees/ios-qr-scan/ios/WaypinKit/.build/x86_64-apple-macosx/debug/WaypinKitPackageTests.build/runner~partial.swiftmodule",
+    "swift-dependencies": "/Users/admin/Desktop/Rust-e57-extractor/.claude/worktrees/ios-qr-scan/ios/WaypinKit/.build/x86_64-apple-macosx/debug/WaypinKitPackageTests.build/runner.swiftdeps",
+    "diagnostics": "/Users/admin/Desktop/Rust-e57-extractor/.claude/worktrees/ios-qr-scan/ios/WaypinKit/.build/x86_64-apple-macosx/debug/WaypinKitPackageTests.build/runner.dia"
+  }
+}
