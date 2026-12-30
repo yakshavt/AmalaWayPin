@@ -24,6 +24,11 @@ struct NavView: View {
         _model = State(initialValue: NavModel(destination: destination, start: fix, profile: profile, language: language))
     }
 
+    #if DEBUG
+    /// For ScreenPreviews.swift: a screen in a state set by hand.
+    init(preview model: NavModel) { _model = State(initialValue: model) }
+    #endif
+
     var body: some View {
         ZStack {
             ArNavView(model: model, route: model.routeAR, version: model.routeVersion,
@@ -37,6 +42,7 @@ struct NavView: View {
                             again: { model.retry() }, done: { app.step = .goTo })
             } else {
                 VStack(spacing: 0) {
+                    if !NetworkStatus.shared.online { NoInternetBar().padding(.top, 8) }
                     if model.phase != .navigating { statusCard }
                     if model.phase == .navigating, let turn = model.turn { TurnPill(banner: turn).padding(.top, 64) }
                     Spacer()
@@ -46,6 +52,7 @@ struct NavView: View {
                 }
             }
         }
+        .buttonStyle(.plain)
         .task {
             model.onAlign = { a in app.refreshFix(a) }
             await model.prepare(poster: app.poster)
@@ -112,7 +119,10 @@ struct NavView: View {
                 if let left = model.metresLeft {
                     Text(tr("{m}m to go", ["m": String(format: "%.1f", left)])).font(.footnote)
                 }
-                Button { app.step = .goTo } label: { Image(systemName: "xmark").font(.caption.bold()) }
+                Button { app.step = .goTo } label: { 
+                    Image(systemName: "xmark").font(.caption.bold()).frame(width: 20, height: 20)
+                        .contentShape(Rectangle().inset(by: -12))    // a 44 pt touch area, same look
+                }
                     .accessibilityLabel(tr("Stop navigation"))
             }
             .foregroundStyle(.black).padding(.horizontal, 12).padding(.vertical, 6)
@@ -122,7 +132,7 @@ struct NavView: View {
                 HStack(spacing: 18) {
                     Image(systemName: "cross.case").font(.title).foregroundStyle(Theme.amalaTeal)
                         .frame(width: 52, height: 52).background(.white, in: RoundedRectangle(cornerRadius: 6))
-                    Text(model.destination.name).font(.title2).foregroundStyle(.white)
+                    Text(model.destination.name).font(.title2).foregroundStyle(.white).lineLimit(2).minimumScaleFactor(0.7)
                     Spacer(minLength: 0)
                 }
                 .padding(.horizontal, 14).padding(.vertical, 16)
@@ -194,12 +204,14 @@ struct ArrivedCard: View {
             .padding(14).background(Color(red: 0.91, green: 0.96, blue: 0.98), in: RoundedRectangle(cornerRadius: 4))
             HStack(spacing: 12) {
                 Button(action: again) {
-                    Label(tr("Navigate Again"), systemImage: "location").frame(maxWidth: .infinity).padding(.vertical, 14)
+                    Label(tr("Navigate Again"), systemImage: "location").lineLimit(1).minimumScaleFactor(0.7)
+                        .padding(.horizontal, 6).frame(maxWidth: .infinity).padding(.vertical, 14)
                         .background(Color(red: 0.91, green: 0.96, blue: 0.98), in: RoundedRectangle(cornerRadius: 6))
                         .overlay(RoundedRectangle(cornerRadius: 6).stroke(Theme.amalaTeal))
                 }
                 Button(action: done) {
-                    Label(tr("Done"), systemImage: "checkmark.circle").frame(maxWidth: .infinity).padding(.vertical, 14)
+                    Label(tr("Done"), systemImage: "checkmark.circle").lineLimit(1).minimumScaleFactor(0.7)
+                        .padding(.horizontal, 6).frame(maxWidth: .infinity).padding(.vertical, 14)
                         .background(.white, in: RoundedRectangle(cornerRadius: 6))
                         .shadow(color: .black.opacity(0.12), radius: 3, y: 1)
                 }

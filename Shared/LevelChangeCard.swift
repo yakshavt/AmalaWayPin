@@ -58,6 +58,7 @@ struct LevelChangeCard: View {
                     .shadow(color: .black.opacity(0.15), radius: 4, y: 2)
             }
         }
+        .buttonStyle(.plain)
         .padding(22).frame(maxWidth: 360)
         .background(.white, in: RoundedRectangle(cornerRadius: 22))
         .overlay(RoundedRectangle(cornerRadius: 22).stroke(Theme.amalaTeal, lineWidth: 3))

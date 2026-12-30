@@ -22,11 +22,16 @@ struct LanguageView: View {
     @State private var open = true
 
     var body: some View {
-        VStack(spacing: 0) {
-            Spacer(minLength: 80)
+        FitScroll { VStack(spacing: 0) {
+            Spacer(minLength: 40)
             Image("AmalaLogo").resizable().scaledToFit().padding(.horizontal, 20)
-            Text(tr("Choose your language")).font(.title.weight(.medium)).padding(.top, 36)
-            Text("ഭാഷ തിരഞ്ഞെടുക്കുക").font(.title3).foregroundStyle(.secondary).padding(.top, 6)
+            Text(tr("Choose your language")).font(.title.weight(.medium))
+                .lineLimit(1).minimumScaleFactor(0.5)    // shrinks to fit narrow phones and Bold Text
+                .foregroundStyle(.white)    // white, on teal so it can be read
+                .padding(.horizontal, 16).padding(.vertical, 10).frame(maxWidth: .infinity)
+                .background(Theme.amalaTeal, in: RoundedRectangle(cornerRadius: 12))
+                .padding(.horizontal, 24).padding(.top, 36)
+            Text("ഭാഷ തിരഞ്ഞെടുക്കുക").font(.title3).foregroundStyle(.black).padding(.top, 10)
 
             Button { withAnimation { open.toggle() } } label: {
                 HStack {
@@ -38,7 +43,7 @@ struct LanguageView: View {
                 .padding(.horizontal, 20).frame(height: 56)
                 .overlay(RoundedRectangle(cornerRadius: 12).stroke(Theme.amalaTeal, lineWidth: 1.5))
             }
-            .padding(.horizontal, 24).padding(.top, 36)
+            .padding(.horizontal, 24).padding(.top, 28)
 
             if open {
                 VStack(spacing: 8) {
@@ -49,7 +54,7 @@ struct LanguageView: View {
                         } label: {
                             Text(l.label)
                                 .frame(maxWidth: .infinity).frame(height: 44)
-                                .foregroundStyle(app.language == l ? .white : .primary)
+                                .foregroundStyle(app.language == l ? .white : .black)
                                 .background(app.language == l ? Theme.amalaTeal : Color(white: 0.94),
                                             in: RoundedRectangle(cornerRadius: 8))
                         }
@@ -61,8 +66,14 @@ struct LanguageView: View {
                 .shadow(color: .black.opacity(0.08), radius: 6)
                 .padding(.horizontal, 30).padding(.top, 10)
             }
-            Spacer()
-        }
+            Spacer(minLength: 20)
+            Link(destination: URL(string: "https://immersiveskillsacademy.com/privacy-policy")!) {
+                Text(tr("Privacy Policy")).font(.footnote).underline().foregroundStyle(Theme.amalaTeal)
+                    .padding(.horizontal, 20).frame(minHeight: 44).contentShape(Rectangle())
+            }
+            .padding(.bottom, 24)    // clear of the build number
+        } }
+        .buttonStyle(.plain)
         .background(Color.white.ignoresSafeArea())
     }
 }
@@ -90,13 +101,12 @@ struct GuideView: View {
 
     var body: some View {
         ZStack {
-            Image("WaveBackground").resizable().scaledToFill().ignoresSafeArea().opacity(0.9)
-            VStack(spacing: 28) {
+            FitScroll { VStack(spacing: 28) {
                 Spacer()
                 Image(systemName: "camera.viewfinder").font(.system(size: 96)).foregroundStyle(Theme.amalaTeal)
-                TwoToneTitle(text: tr("Scan the Environment")).font(.largeTitle.bold())
+                TwoToneTitle(text: tr("Scan the Environment")).font(.largeTitle.bold()).padding(.horizontal, 24)
                 Text(tr("Point your phone at the walls and corridor and move it slowly. This finds where you are."))
-                    .multilineTextAlignment(.center).foregroundStyle(.secondary).padding(.horizontal, 36)
+                    .multilineTextAlignment(.center).foregroundStyle(.black).padding(.horizontal, 36)
                 Button {
                     if ARWorldTrackingConfiguration.isSupported { app.step = .safety } else { unsupported = true }
                 } label: {
@@ -106,9 +116,11 @@ struct GuideView: View {
                 }
                 .padding(.top, 8)
                 Spacer()
-            }
+            } }
             if unsupported { DeviceNotCompatibleCard { unsupported = false } }
         }
+        .buttonStyle(.plain)
+        .background { Image("WaveBackground").resizable().scaledToFill().ignoresSafeArea().opacity(0.9) }
     }
 }
 
@@ -117,8 +129,7 @@ struct SafetyView: View {
     @Environment(AppModel.self) private var app
 
     var body: some View {
-        ZStack {
-            Image("WaveBackground").resizable().scaledToFill().ignoresSafeArea()
+        Group {
             VStack(alignment: .leading, spacing: 18) {
                 Spacer(minLength: 40)
                 Image("SafetyArt").resizable().scaledToFit()
@@ -127,7 +138,7 @@ struct SafetyView: View {
                 Spacer(minLength: 10)
                 TwoToneTitle(text: tr("Safety First")).font(.largeTitle.bold())
                 Text(tr("Stay alert and be aware of your surroundings while using AR in the hospital."))
-                    .font(.title3).foregroundStyle(.secondary)
+                    .font(.title3).foregroundStyle(.black).fixedSize(horizontal: false, vertical: true)
                 HStack {
                     Spacer()
                     Button { app.step = .locating } label: {
@@ -138,8 +149,10 @@ struct SafetyView: View {
                 }
                 .padding(.bottom, 28)
             }
-            .padding(.horizontal, 24)
+            .padding(.horizontal, 24).frame(maxWidth: .infinity, maxHeight: .infinity)
         }
+        .buttonStyle(.plain)
+        .background { Image("WaveBackground").resizable().scaledToFill().ignoresSafeArea() }
     }
 }
 
@@ -204,7 +217,7 @@ struct GoToView: View {
                         searchBar
                         if let error = app.loadError {
                             Text(error).foregroundStyle(.secondary)
-                            Button("Try again") { Task { await app.load() } }
+                            Button("Try again") { Task { await app.load() } }.buttonStyle(.borderless)
                         }
                         if query.isEmpty, !frequent.isEmpty {
                             section(tr("Frequently Used"), icon: "clock")
@@ -222,6 +235,7 @@ struct GoToView: View {
             }
             .ignoresSafeArea(edges: .top)
         }
+        .buttonStyle(.plain)
         .background(Theme.page.ignoresSafeArea())
         .task { if app.destinations.isEmpty { await app.load() } }
         .sheet(item: $picked) { d in
@@ -231,6 +245,7 @@ struct GoToView: View {
                 app.step = .navigating
             }
             .presentationDetents([.medium, .large])
+            .presentationDragIndicator(.visible)
         }
         .overlay(alignment: .bottom) {
             if voice.active { VoicePanel(voice: voice).transition(.move(edge: .bottom)) }
@@ -331,16 +346,25 @@ struct DestinationSheet: View {
     private var sameFloor: Bool { destination.floorNumber != nil && destination.floorNumber == app.hereFloor }
 
     var body: some View {
-        VStack(spacing: 16) {
+        // The header and the Start button stay in place and the middle scrolls: on a half-height sheet the
+        // content is taller than the sheet, which used to push the close button off the top.
+        VStack(spacing: 12) {
             ZStack {
-                Text(tr("Directions")).font(.title3.weight(.medium))
+                Text(tr("Directions")).font(.title3.weight(.medium)).padding(.horizontal, 44)
                 HStack {
                     Spacer()
-                    Button { dismiss() } label: { Image(systemName: "xmark").font(.title3).foregroundStyle(.primary) }
+                    Button { dismiss() } label: {
+                        Image(systemName: "xmark").font(.title3).foregroundStyle(.primary)
+                            .frame(width: 44, height: 44).contentShape(Rectangle())
+                    }
+                    .accessibilityLabel(tr("Close"))
                 }
             }
-            .padding(.horizontal, 16).frame(height: 52)
+            .padding(.horizontal, 6).frame(minHeight: 52)
             .background(.white, in: RoundedRectangle(cornerRadius: 6))
+            if !NetworkStatus.shared.online { NoInternetBar() }
+
+            ScrollView { VStack(spacing: 16) {
 
             HStack(alignment: .center, spacing: 10) {
                 VStack(spacing: 14) {
@@ -393,15 +417,13 @@ struct DestinationSheet: View {
                         Spacer()
                         if let t = totalM { Text("\(Int(t.rounded())) m").foregroundStyle(.secondary) }
                     }
-                    ScrollView {
-                        VStack(spacing: 8) {
-                            stepRow(RouteStep(icon: .walk, text: tr("Start at {name}", ["name": app.hereName ?? tr("Where you are")])), start: true)
-                            ForEach(Array(steps.enumerated()), id: \.offset) { _, s in stepRow(s) }
-                        }
-                    }
+                    stepRow(RouteStep(icon: .walk, text: tr("Start at {name}", ["name": app.hereName ?? tr("Where you are")])), start: true)
+                    ForEach(Array(steps.enumerated()), id: \.offset) { _, s in stepRow(s) }
                 }
             }
-            Spacer(minLength: 0)
+            }.padding(.vertical, 4) }
+            .scrollBounceBehavior(.basedOnSize)
+
             Button(action: onStart) {
                 Label(tr("Start 3D Navigation"), systemImage: "location.north.line")
                     .font(.title2).frame(maxWidth: .infinity).padding(.vertical, 16)
@@ -409,7 +431,8 @@ struct DestinationSheet: View {
                     .shadow(color: .black.opacity(0.15), radius: 4, y: 2)
             }
         }
-        .padding(16)
+        .buttonStyle(.plain)
+        .padding(.horizontal, 16).padding(.bottom, 16).padding(.top, 24)    // below the grabber
         .background(Theme.page.ignoresSafeArea())
         .task(id: app.stepFree) { await loadSteps() }
     }

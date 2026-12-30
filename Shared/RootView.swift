@@ -22,10 +22,16 @@ struct RootView: View {
             switch app.step {
             case .splash: SplashView()
             case .language: LanguageView()
-            case .scan: ScanSheet(onDone: { app.step = .guide }, onSkip: { app.step = .guide })
+            case .scan:
+                CameraGate(reason: tr("The camera is used to scan the QR code on the wall poster."), backTitle: tr("Skip"),
+                           back: { app.step = .guide }) {
+                    ScanSheet(onDone: { app.step = .guide }, onSkip: { app.step = .guide })
+                }
             case .guide: GuideView()
             case .safety: SafetyView()
-            case .locating: LocateView()
+            case .locating:
+                CameraGate(reason: tr("The camera is used to find where you are and show the way."), backTitle: tr("Back"),
+                           back: { app.step = .guide }) { LocateView() }
             case .found: FoundView()
             case .goTo: GoToView()
             case .navigating:
@@ -34,6 +40,14 @@ struct RootView: View {
         }
         .id(app.language)    // the texts are looked up when a screen is built: a new language rebuilds it
         .tint(Theme.amalaTeal)
+        // No internet: a pop-up on every screen that needs it. While walking it is a bar (NavView), because the
+        // arrows already on the floor keep working.
+        .overlay {
+            if !NetworkStatus.shared.online, ![.splash, .navigating].contains(app.step) { NoInternetCard() }
+        }
+        .onChange(of: NetworkStatus.shared.online) { _, online in
+            if online, app.step == .goTo, app.destinations.isEmpty { Task { await app.load() } }
+        }
         // Build number on every screen, for the test period (the same text goes into the test log). In test
         // builds a long press on it opens "Report an issue" (support ticket with the redacted log bundle).
         .overlay {

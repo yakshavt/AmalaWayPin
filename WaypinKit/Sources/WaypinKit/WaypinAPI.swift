@@ -15,9 +15,16 @@ public struct WaypinConfig: Sendable {
     /// API, the localizer, voice, the voice clips and /client-log).
     public static let host = URL(string: "https://meeneko.yaksha.io")!
 
+    /// Release builds (TestFlight, App Store) use the live server; Debug builds, run from Xcode, the test one.
+    #if DEBUG
+    public static let defaultStage = Stage.test
+    #else
+    public static let defaultStage = Stage.live
+    #endif
+
     public static let `default` = WaypinConfig(
         host: host,
-        stage: .test,
+        stage: defaultStage,
         venue: "amala-ims")
 
     public init(host: URL, stage: Stage, venue: String) {

@@ -7,7 +7,7 @@ struct LocationNotFoundView: View {
     var retry: () -> Void
 
     var body: some View {
-        VStack(spacing: 22) {
+        FitScroll { VStack(spacing: 22) {
             Spacer()
             Image(systemName: "mappin.circle")
                 .font(.system(size: 150, weight: .thin))
@@ -16,7 +16,7 @@ struct LocationNotFoundView: View {
                     .foregroundStyle(Color(red: 0.93, green: 0.44, blue: 0.44)).offset(y: -8) }
             Text(tr("Location Not Found")).font(.largeTitle.weight(.medium)).padding(.top, 26)
             Text(message ?? tr("We couldn't determine your current location."))
-                .font(.title3).foregroundStyle(.secondary).multilineTextAlignment(.center).padding(.horizontal, 40)
+                .font(.title3).foregroundStyle(.black).multilineTextAlignment(.center).padding(.horizontal, 40)
             Button(action: retry) {
                 Label(tr("Try Again"), systemImage: "arrow.clockwise")
                     .font(.title2).frame(width: 240, height: 56).foregroundStyle(.white)
@@ -26,7 +26,8 @@ struct LocationNotFoundView: View {
             .padding(.top, 14)
             Spacer()
             Spacer()
-        }
+        } }
+        .buttonStyle(.plain)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(Theme.page.ignoresSafeArea())
     }
@@ -52,6 +53,7 @@ struct DeviceNotCompatibleCard: View {
                 }
                 .padding(.top, 6)
             }
+            .buttonStyle(.plain)
             .padding(24).frame(maxWidth: 340)
             .background(.white, in: RoundedRectangle(cornerRadius: 22))
             .overlay(RoundedRectangle(cornerRadius: 22).stroke(Theme.amalaTeal, lineWidth: 3))

@@ -276,6 +276,7 @@ struct VoicePanel: View {
             .accessibilityLabel(tr("Close"))
             .padding(.top, 6)
         }
+        .buttonStyle(.plain)
         .padding(.vertical, 24).padding(.horizontal, 16)
         .frame(maxWidth: .infinity)
         .background(Theme.page)

@@ -70,7 +70,17 @@
   "When you reach the bottom, turn left.",
   "When you reach the bottom, turn right.",
   "When you reach the bottom, keep going straight.",
-  "When you reach the bottom, turn around."
+  "When you reach the bottom, turn around.",
+  "No Internet Connection",
+  "This app needs the internet to find where you are and show the way. Turn on Wi-Fi or mobile data.",
+  "Allow camera access in Settings to find where you are.",
+  "Back",
+  "Allow camera?",
+  "Allow",
+  "Not Now",
+  "The camera is used to scan the QR code on the wall poster.",
+  "The camera is used to find where you are and show the way.",
+  "Privacy Policy"
  ],
  "strings": {
   "Stop Camera": {
@@ -497,6 +507,56 @@
    "ml": "താഴെ എത്തുമ്പോൾ തിരിഞ്ഞ് പോകുക.",
    "ta": "கீழே வந்ததும் திரும்பிச் செல்லவும்.",
    "hi": "नीचे पहुँचकर पीछे मुड़ें।"
+  },
+  "No Internet Connection": {
+   "ml": "ഇന്റർനെറ്റ് കണക്ഷൻ ഇല്ല",
+   "ta": "இணைய இணைப்பு இல்லை",
+   "hi": "इंटरनेट कनेक्शन नहीं है"
+  },
+  "This app needs the internet to find where you are and show the way. Turn on Wi-Fi or mobile data.": {
+   "ml": "നിങ്ങൾ എവിടെയാണെന്ന് കണ്ടെത്താനും വഴി കാണിക്കാനും ഈ ആപ്പിന് ഇന്റർനെറ്റ് ആവശ്യമാണ്. വൈ-ഫൈ അല്ലെങ്കിൽ മൊബൈൽ ഡാറ്റ ഓണാക്കുക.",
+   "ta": "நீங்கள் இருக்கும் இடத்தைக் கண்டறிந்து வழி காட்ட இந்த ஆப்பிற்கு இணையம் தேவை. வைஃபை அல்லது மொபைல் டேட்டாவை இயக்கவும்.",
+   "hi": "आप कहाँ हैं यह पता लगाने और रास्ता दिखाने के लिए इस ऐप को इंटरनेट चाहिए। वाई-फ़ाई या मोबाइल डेटा चालू करें।"
+  },
+  "Allow camera access in Settings to find where you are.": {
+   "ml": "നിങ്ങൾ എവിടെയാണെന്ന് കണ്ടെത്താൻ ക്രമീകരണങ്ങളിൽ ക്യാമറ അനുവദിക്കുക.",
+   "ta": "நீங்கள் இருக்கும் இடத்தைக் கண்டறிய அமைப்புகளில் கேமரா அனுமதியை வழங்கவும்.",
+   "hi": "आप कहाँ हैं यह पता लगाने के लिए सेटिंग्स में कैमरे की अनुमति दें।"
+  },
+  "Back": {
+   "ml": "തിരികെ",
+   "ta": "பின்செல்",
+   "hi": "वापस"
+  },
+  "Allow camera?": {
+   "ml": "ക്യാമറ അനുവദിക്കണോ?",
+   "ta": "கேமராவை அனுமதிக்கவா?",
+   "hi": "कैमरे की अनुमति दें?"
+  },
+  "Allow": {
+   "ml": "അനുവദിക്കുക",
+   "ta": "அனுமதி",
+   "hi": "अनुमति दें"
+  },
+  "Not Now": {
+   "ml": "ഇപ്പോൾ വേണ്ട",
+   "ta": "இப்போது வேண்டாம்",
+   "hi": "अभी नहीं"
+  },
+  "The camera is used to scan the QR code on the wall poster.": {
+   "ml": "ചുവരിലെ പോസ്റ്ററിലുള്ള QR കോഡ് സ്കാൻ ചെയ്യാനാണ് ക്യാമറ ഉപയോഗിക്കുന്നത്.",
+   "ta": "சுவர் போஸ்டரில் உள்ள QR குறியீட்டை ஸ்கேன் செய்ய கேமரா பயன்படுத்தப்படுகிறது.",
+   "hi": "दीवार के पोस्टर पर लगे QR कोड को स्कैन करने के लिए कैमरे का उपयोग होता है।"
+  },
+  "The camera is used to find where you are and show the way.": {
+   "ml": "നിങ്ങൾ എവിടെയാണെന്ന് കണ്ടെത്താനും വഴി കാണിക്കാനുമാണ് ക്യാമറ ഉപയോഗിക്കുന്നത്.",
+   "ta": "நீங்கள் இருக்கும் இடத்தைக் கண்டறிந்து வழி காட்ட கேமரா பயன்படுத்தப்படுகிறது.",
+   "hi": "आप कहाँ हैं यह पता लगाने और रास्ता दिखाने के लिए कैमरे का उपयोग होता है।"
+  },
+  "Privacy Policy": {
+   "ml": "സ്വകാര്യതാ നയം",
+   "ta": "தனியுரிமைக் கொள்கை",
+   "hi": "गोपनीयता नीति"
   }
  }
 }
